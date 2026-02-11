@@ -408,7 +408,7 @@ export class ClaudeCodeProvider implements OnModuleInit {
       userAgent: rawConfig.userAgent || 'claude-cli/2.0.1 (external, cli)',
       xApp: rawConfig.xApp || 'cli',
       dangerousDirectBrowserAccess:
-        rawConfig.dangerousDirectBrowserAccess ?? true,
+        rawConfig.dangerousDirectBrowserAccess ?? false,
       maxOutputTokens: rawConfig.maxOutputTokens,
       extraHeaders: rawConfig.extraHeaders,
     };
@@ -733,9 +733,17 @@ export class ClaudeCodeProvider implements OnModuleInit {
     }
 
     if (config.extraHeaders) {
+      // Validate and apply extra headers, blocking security-sensitive ones
+      const blockedHeaders = new Set([
+        'x-api-key', 'authorization', 'host', 'cookie',
+        'content-length', 'transfer-encoding', 'connection',
+      ]);
       for (const [key, value] of Object.entries(config.extraHeaders)) {
         if (value !== undefined && value !== null) {
-          headers[key] = value;
+          const lowerKey = key.toLowerCase();
+          if (!blockedHeaders.has(lowerKey)) {
+            headers[key] = value;
+          }
         }
       }
     }

@@ -15,7 +15,7 @@ const DEFAULT_AUTH_PORT = 1455;
 const MAX_BIND_RETRIES = 10;
 const RETRY_DELAY_MS = 200;
 const CODEX_VERSION = '0.38.0';
-const CLIENT_ID = 'app_EMoamEEZ73f0CkXaXp7hrann';
+const CLIENT_ID = process.env.CODEX_CLIENT_ID || 'app_EMoamEEZ73f0CkXaXp7hrann';
 const ISSUER = 'https://auth.openai.com';
 
 interface ChatGPTTokens {
@@ -179,8 +179,11 @@ export class ChatGPTAuthManager {
       access_token_expires_at: tokens.expiresAt ?? null,
     };
 
-    await fs.mkdir(path.dirname(this.authFile), { recursive: true });
-    await fs.writeFile(this.authFile, JSON.stringify(payload, null, 2), 'utf8');
+    await fs.mkdir(path.dirname(this.authFile), { recursive: true, mode: 0o700 });
+    await fs.writeFile(this.authFile, JSON.stringify(payload, null, 2), {
+      encoding: 'utf8',
+      mode: 0o600,
+    });
   }
 
   async refreshAuthTokens(): Promise<void> {

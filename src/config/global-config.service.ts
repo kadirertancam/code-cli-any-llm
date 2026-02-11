@@ -143,7 +143,7 @@ export class GlobalConfigService {
             xApp: process.env.CAL_CLAUDE_CODE_X_APP || 'cli',
             dangerousDirectBrowserAccess: normalizeBoolean(
               process.env.CAL_CLAUDE_CODE_DANGEROUS_DIRECT,
-              true,
+              false,
             ),
             maxOutputTokens: process.env.CAL_CLAUDE_CODE_MAX_OUTPUT
               ? Number(process.env.CAL_CLAUDE_CODE_MAX_OUTPUT)
@@ -347,7 +347,7 @@ claudeCode:
     - claude-code-20250219
   userAgent: "claude-cli/2.0.1 (external, cli)"
   xApp: "cli"
-  dangerousDirectBrowserAccess: true
+  dangerousDirectBrowserAccess: false
   maxOutputTokens: 64000
 
 # Gateway Configuration
@@ -629,7 +629,7 @@ gateway:
           ],
           userAgent: 'claude-cli/2.0.1 (external, cli)',
           xApp: 'cli',
-          dangerousDirectBrowserAccess: true,
+          dangerousDirectBrowserAccess: false,
           maxOutputTokens: 64000,
           extraHeaders: undefined,
         };

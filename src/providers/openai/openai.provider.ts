@@ -110,10 +110,10 @@ export class OpenAIProvider implements OnModuleInit {
         this.logger.debug('=== OpenAI Request Details ===');
         this.logger.debug(`URL: ${config.baseURL}/chat/completions`);
         this.logger.debug(`Headers: {
-          'Authorization': 'Bearer ${config.apiKey.substring(0, 20)}...',
+          'Authorization': 'Bearer ***REDACTED***',
           'Content-Type': 'application/json'
         }`);
-        this.logger.debug(`Body: ${JSON.stringify(requestBody, null, 2)}`);
+        this.logger.debug(`Body: model=${requestBody.model}, messages=${requestBody.messages?.length ?? 0}, hasTools=${!!requestBody.tools}`);
         this.logger.debug('================================');
 
         const stream = await this.createChatCompletionStream(
