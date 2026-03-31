@@ -22,9 +22,19 @@ export function loadCliVersion(): string {
 }
 
 export async function runUpgradeCommand(command: string): Promise<boolean> {
+  // Validate command against an allowlist of safe patterns to prevent injection
+  const ALLOWED_COMMANDS = /^(npm|pnpm|yarn|npx)\s/;
+  if (!ALLOWED_COMMANDS.test(command)) {
+    return false;
+  }
+
+  const parts = command.split(/\s+/);
+  const cmd = parts[0];
+  const args = parts.slice(1);
+
   return new Promise((resolve) => {
-    const child = spawn(command, {
-      shell: true,
+    const child = spawn(cmd, args, {
+      shell: false,
       stdio: 'inherit',
     });
 

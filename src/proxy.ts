@@ -304,13 +304,11 @@ app
       '============================================',
     ];
     for (const line of msg) {
-      console.log(line);
       writeLine(line);
     }
   })
   .on('error', (err) => {
     const info = `[${nowISO()}] Startup failed: ${String(err)}`;
-    console.error(info);
     writeLine(info);
   });
 

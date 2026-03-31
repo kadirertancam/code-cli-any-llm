@@ -32,8 +32,11 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         (exceptionResponse as { error?: string }).error || 'Http Exception';
     } else if (exception instanceof Error) {
       status = HttpStatus.INTERNAL_SERVER_ERROR;
-      message = exception.message || 'Internal server error';
-      error = exception.name || 'Error';
+      // Sanitize error messages in production to avoid leaking internals
+      message = process.env.NODE_ENV === 'production'
+        ? 'Internal server error'
+        : (exception.message || 'Internal server error');
+      error = 'Error';
     } else {
       status = HttpStatus.INTERNAL_SERVER_ERROR;
       message = 'An unexpected error occurred';

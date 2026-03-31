@@ -11,14 +11,22 @@ export const corsConfig = {
       'app://localhost', // For desktop apps
     ];
 
-    // Allow requests with no origin (like mobile apps, Postman)
+    // Allow requests with no origin (like mobile apps, Postman, CLI tools)
+    // Note: This is intentional for non-browser clients but weakens CORS for browser contexts
     if (!origin) {
       return callback(null, true);
     }
 
-    // In development, allow all origins
+    // In development, allow localhost origins only
     if (process.env.NODE_ENV === 'development') {
-      return callback(null, true);
+      try {
+        const url = new URL(origin);
+        if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+          return callback(null, true);
+        }
+      } catch {
+        // Invalid origin URL, fall through to allowlist check
+      }
     }
 
     // Check if the origin is allowed
@@ -26,11 +34,11 @@ export const corsConfig = {
       return callback(null, true);
     }
 
-    // Allow subdomains of allowed origins
+    // Allow subdomains of allowed origins (with proper boundary check)
     const isSubdomainAllowed = allowedOrigins.some((allowedOrigin) => {
       if (allowedOrigin.startsWith('*.')) {
-        const domain = allowedOrigin.slice(2);
-        return origin.endsWith(domain);
+        const domain = allowedOrigin.slice(1); // Keep the leading dot for boundary check
+        return origin.endsWith(domain) || origin === `http${allowedOrigin.slice(1)}` || origin === `https${allowedOrigin.slice(1)}`;
       }
       return false;
     });

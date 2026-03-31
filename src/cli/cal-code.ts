@@ -1790,7 +1790,7 @@ export function ensureGeminiSettings(): void {
 
     data.selectedAuthType = GEMINI_AUTH_TYPE;
     const content = `${JSON.stringify(data, null, 2)}\n`;
-    fs.writeFileSync(settingsFile, content);
+    fs.writeFileSync(settingsFile, content, { mode: 0o600 });
   } catch {
     const content = `${JSON.stringify({ selectedAuthType: GEMINI_AUTH_TYPE }, null, 2)}\n`;
     fs.writeFileSync(settingsFile, content, { mode: 0o600 });

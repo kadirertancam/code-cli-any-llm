@@ -9,16 +9,16 @@ interface NetworkError {
 }
 
 export const performanceConfig = {
-  // Request/response size limits (提升至 4GB 以支持超长对话)
-  maxRequestBodySize: '4gb' as const,
-  maxResponseBodySize: '4gb' as const,
+  // Request/response size limits
+  maxRequestBodySize: '50mb' as const,
+  maxResponseBodySize: '50mb' as const,
 
   // Rate limiting configuration
   rateLimiting: {
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: process.env.CAL_RATE_LIMIT_MAX
       ? parseInt(process.env.CAL_RATE_LIMIT_MAX, 10)
-      : 100000000, // limit each IP to 100000000 requests per windowMs
+      : 1000, // limit each IP to 1000 requests per windowMs
     skip: (req: RequestWithPath): boolean => {
       // Skip rate limiting for health checks
       return req.path === '/health';
